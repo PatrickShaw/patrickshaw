@@ -3,7 +3,6 @@
   "topic": "planet-basics",
   "survey": {
     "title": "A quick space quiz",
-    "description": "Check each answer to learn why. Skip anything you don't know.",
     "elements": [
       {
         "type": "radiogroup",

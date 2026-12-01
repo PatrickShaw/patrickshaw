@@ -1,2 +1,2 @@
 #!/usr/bin/env bash
-nohup alacritty --command /bin/sh -c "nvim $1" &
+nohup "$TERMINAL" -e nvim "$1" &

@@ -9,7 +9,6 @@ Use `schemaVersion: 2` for new quizzes. Every choice needs a reason, because the
   "contextSources": ["An optional source path or URL"],
   "survey": {
     "title": "Quiz title",
-    "description": "Optional context without the answer key",
     "elements": [{
       "type": "radiogroup",
       "name": "question_1",
@@ -41,7 +40,7 @@ All text is plain Unicode, including Traditional Chinese, Jyutping contours and 
 
 Question names must be unique ASCII letters, digits, underscores or hyphens and cannot start with `self_report_`. Choice values are unique non-empty strings with at least two choices. `checkbox` supports multiple answers: use a non-empty array of choice values for `correctAnswer`. It is graded as an exact set, without partial credit.
 
-Each learning entry needs `concept`, `skill`, `difficulty`, `explanation` and `choiceExplanations`. The choice-explanation keys must match **every** choice exactly, including correct choices. Empty strings or “because it is wrong” aren't useful teaching. Explain the misconception, contrasting meaning or missing condition. For language questions, distinguish an invalid sentence from a valid sentence that means something else. `contextSources`, question/survey `description` and learning `sources` are optional. Learning keys must match question names exactly.
+Each learning entry needs `concept`, `skill`, `difficulty`, `explanation` and `choiceExplanations`. The choice-explanation keys must match **every** choice exactly, including correct choices. Empty strings or “because it is wrong” aren't useful teaching. Explain the misconception, contrasting meaning or missing condition. For language questions, distinguish an invalid sentence from a valid sentence that means something else. `contextSources` and learning `sources` are optional. Question/survey `description` is still accepted so older quizzes load, but leave it out of new ones: SurveyJS shows the survey description above every question and it gets in the way. Learning keys must match question names exactly.
 
 The runner uses one page per question and shuffles choices. A learner presses **Check answer** and sees explanations directly beneath the relevant radio button or checkbox: the selected wrong choice and every correct choice, including missed checkbox choices. Unselected incorrect choices stay uncluttered. For single-choice questions the general explanation sits under the correct answer alongside its choice-specific reason. The summary keeps the same per-choice placement rather than combining explanations in one box. **Skip and explain** works without an answer. **Next question** is separate, so the explanation stays visible until the learner moves on. There is no optional helpfulness/confidence field.
 

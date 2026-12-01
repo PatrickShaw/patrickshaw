@@ -28,7 +28,9 @@ Save a new definition in `$RESULTS_DIR/quizzes/yyyy-MM-dd_HH-mm-ss_SSS.json`. Cr
 
 Use **schemaVersion 2**, [the format reference](references/quiz-format.md) and [the working example](examples/sample.json).
 
-- Default to 5-8 questions unless requested otherwise. Keep distractors plausible and don't reveal answers in a translation or description.
+- Default to 5-8 questions unless requested otherwise. Don't reveal answers in a translation or the question title.
+- Make the knowledge being tested decide the answer, not common sense. Cover the subject matter and read just the scenario and choices: if one choice is obviously the most sensible, a learner can guess it without knowing anything, so rewrite it. Every choice should be equally plausible in the situation, and distractors should differ from the answer only in the thing being tested. A scenario shouldn't hint at the answer either. A correct guess like that isn't evidence of learning.
+- Keep `survey.title` short and leave out `survey.description` and question `description`. SurveyJS shows the survey description above every question, learners skip it, and it pushes the question down. Put any teaching in the explanations.
 - Every question needs a general `explanation` of why the answer fits, plus `choiceExplanations` keyed by **every** choice value. Explain what each alternative means, its misconception, or the condition that makes it unsuitable. Merely saying “incorrect” isn't an explanation.
 - Correct choices need reasons too. For language, distinguish valid sentences with different meanings from actually ungrammatical ones. Explain the learner's likely confusion, not just the rule in isolation.
 - Use stable concept IDs across sessions, with skill and difficulty separate. Don't make every question a fresh concept just because its wording changed.

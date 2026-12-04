@@ -1,0 +1,41 @@
+// Merged over cosmic-comp's data/keybindings.ron, keyed by exact binding.
+// Mirrors the binds I actually used in hypr/hyprland.conf.
+// COSMIC Settings rewrites this file (dropping comments) if edited from the GUI.
+{
+    // Same as macOS: closing needs Shift so a stray Super+Q is harmless.
+    (modifiers: [Super], key: "q"): Disable,
+    (modifiers: [Super, Shift], key: "q"): Close,
+    (modifiers: [Super, Shift], key: "e"): System(LogOut),
+
+    (modifiers: [Super], key: "space"): System(Launcher),
+    (modifiers: [Super], key: "Return"): Spawn("terminal"),
+
+    (modifiers: [Super], key: "f"): Fullscreen,
+    (modifiers: [Super, Shift], key: "f"): Maximize,
+    (modifiers: [Alt], key: "space"): ToggleWindowFloating,
+    (modifiers: [Alt], key: "End"): ToggleSticky,
+    (modifiers: [Super], key: "j"): ToggleOrientation,
+
+    // Hyprland's movetoworkspacesilent: send the window, stay where I am.
+    (modifiers: [Super, Shift], key: "Left"): SendToPreviousWorkspace,
+    (modifiers: [Super, Shift], key: "Right"): SendToNextWorkspace,
+    (modifiers: [Super, Shift], key: "Up"): MoveToOutput(Right),
+    (modifiers: [Super, Shift], key: "Down"): MoveToOutput(Left),
+    (modifiers: [Super, Shift], key: "1"): SendToWorkspace(1),
+    (modifiers: [Super, Shift], key: "2"): SendToWorkspace(2),
+    (modifiers: [Super, Shift], key: "3"): SendToWorkspace(3),
+    (modifiers: [Super, Shift], key: "4"): SendToWorkspace(4),
+    (modifiers: [Super, Shift], key: "5"): SendToWorkspace(5),
+    (modifiers: [Super, Shift], key: "6"): SendToWorkspace(6),
+    (modifiers: [Super, Shift], key: "7"): SendToWorkspace(7),
+    (modifiers: [Super, Shift], key: "8"): SendToWorkspace(8),
+    (modifiers: [Super, Shift], key: "9"): SendToWorkspace(9),
+    (modifiers: [Super, Shift], key: "0"): SendToLastWorkspace,
+
+    // Region screenshot, like Alt+Shift+4 in Hyprland and Cmd+Shift+4 on macOS.
+    (modifiers: [Alt, Shift], key: "4"): System(Screenshot),
+
+    // Defaults I'd only ever hit by accident.
+    (modifiers: [Super, Ctrl], key: "Escape"): Disable,
+    (modifiers: [Super, Alt], key: "s"): Disable,
+}

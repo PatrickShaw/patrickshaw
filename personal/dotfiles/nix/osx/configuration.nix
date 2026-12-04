@@ -8,8 +8,7 @@
   imports = [
     ../shared/binary-caching.nix
     ../shared/configuration.nix
-    # Disabled until nix-darwin supports the current Karabiner package layout.
-    # https://github.com/nix-darwin/nix-darwin/issues/1041
-    # ./karabiner.nix
+    ./karabiner.nix
+    ./hammerspoon.nix
   ];
 }

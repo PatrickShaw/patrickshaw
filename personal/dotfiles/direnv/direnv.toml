@@ -1,0 +1,12 @@
+# WARNING: Anything that can write an .envrc under these paths gets to run code
+# on login to the directory - including whoever pushes to repos cloned there.
+# Fine for repos I own or review, but don't add broad paths like ~/code.
+#
+# Both ~/me and ~/code/me are listed because direnv matches against $PWD, which
+# keeps whichever symlinked path you cd'd through.
+[whitelist]
+prefix = [
+  "~/me",
+  "~/code/me",
+  "~/atlassian",
+]

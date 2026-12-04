@@ -14,6 +14,7 @@
     (import ./shells.nix { inherit zsh-config; })
     (import ./editors.nix { inherit inputs dracula-dircolors git-rainbow-delimiters-nvim; })
     ./environment.nix
+    ./preferred-apps.nix
     ./packages.nix
     ./rtk.nix
     ./services.nix

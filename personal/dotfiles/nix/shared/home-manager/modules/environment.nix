@@ -53,8 +53,7 @@ in {
     # whole directory instead.
     STARSHIP_CONFIG = "$HOME/.config/starship/starship.toml";
     VISUAL = "nvim";
-    TERMINAL = "ghostty";
-    BROWSER = "firefox";
+    # TERMINAL and BROWSER live in preferred-apps.nix
 
     # No mkOverride needed here: as a user session variable this no longer
     # competes with nix-darwin's system-level `mkDefault "nano"`.

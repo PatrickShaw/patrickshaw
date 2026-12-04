@@ -108,8 +108,16 @@ in
     "/var/db"
 
     "/opt"
-  ] ++ (if isServer then [] else [
-    # There's enough things in here that matter (E.g. powertop) that I think you're better off just keeping trac of the hole thing
+
+    # Always on disk rather than tmpfs. Some of it gets big (Jellyfin
+    # transcodes, Immich models) and would otherwise eat RAM
     "/var/cache"
-  ])));
+  ]));
+
+  # Servers still wipe /var/cache on boot though. The idea is that a reboot
+  # should fix anything stateful that's gone wrong (corrupt caches etc).
+  # Desktops keep it since there's enough in there that matters (E.g. powertop)
+  # Note: The "!" means boot only. NixOS reruns tmpfiles on every switch and we
+  # don't want deploys wiping it
+  systemd.tmpfiles.rules = if isServer then [ "D! /var/cache 0755 root root -" ] else [];
 }

@@ -1,4 +1,4 @@
-# Ported from alacritty/shared/alacritty.toml + shared/theme.toml.
+# Ported from my old alacritty config (removed - see git history for alacritty/).
 # `ghostty +show-config --default --docs` lists every option;
 # `ghostty +validate-config` checks this file.
 
@@ -24,3 +24,10 @@ theme = Catppuccin Frappe
 # Ghostty has native tabs/splits, so no multiplexer needed
 macos-option-as-alt = true
 confirm-close-surface = false
+
+# Always start in ~ rather than following whatever directory the last
+# focused window/tab/split was in
+working-directory = home
+window-inherit-working-directory = false
+tab-inherit-working-directory = false
+split-inherit-working-directory = true

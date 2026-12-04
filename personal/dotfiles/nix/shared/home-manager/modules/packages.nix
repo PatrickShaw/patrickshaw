@@ -36,10 +36,9 @@
     # Not ready yet
     # lapce
     bc
-    alacritty
     # Ghostty is added per-platform below: nixpkgs only builds `ghostty` on
-    # Linux, so macOS uses the prebuilt `ghostty-bin`
-    # Dropped wezterm — alacritty + ghostty cover it
+    # Linux, so macOS uses the prebuilt `ghostty-bin`.
+    # Dropped wezterm, alacritty and iTerm2 - Ghostty covers all of them
 
     nodejs
     fnm
@@ -135,6 +134,8 @@
     git-open
     gh
     github-mcp-server
+    # Config and AGENTS.md are linked from private/nix/shared/config-links.nix
+    codex
     # Syntax-aware diffs. Wired up as `git dft` / `git difftool -t difftastic`
     # in dotfiles/.gitconfig, so it stays opt-in alongside delta
     difftastic
@@ -156,7 +157,6 @@
     # Fairly generic CoW deduper
     fclones
   ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
-    iterm2
     keycastr
     scroll-reverser
 

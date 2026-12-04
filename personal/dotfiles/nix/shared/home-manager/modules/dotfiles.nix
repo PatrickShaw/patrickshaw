@@ -49,6 +49,8 @@ in {
     #".config/fish/config.fish".source = config.lib.file.mkOutOfStoreSymlink ../../private/dotfiles/fish/glados/config.fish;
     ".config/starship".source = link "personal/dotfiles/starship";
     ".config/atuin".source = link "personal/dotfiles/atuin";
+    # Just the file - home-manager's nix-direnv also writes into ~/.config/direnv
+    ".config/direnv/direnv.toml".source = link "personal/dotfiles/direnv/direnv.toml";
     ".config/sway".source = link "personal/dotfiles/sway";
     ".config/nu".source = link "personal/dotfiles/nu";
     #".config/nvim".source = link "personal/dotfiles/nvim/linux";
@@ -73,6 +75,11 @@ in {
     ".config/codium-flags.conf".source = link "personal/dotfiles/.config/codium-flags.conf";
     ".config/user-dirs.locale".source = link "personal/dotfiles/.config/user-dirs.locale";
     ".config/mako/config".source = link "personal/dotfiles/mako/config";
+    # Global default for uv/uvx, which otherwise grabs the newest Python it can
+    # find, even one too new for packages to have wheels (3.15 broke Serena).
+    # Only this file is linked since uv.toml holds machine-local index creds.
+    # Stored without the dot because the repo ignores project .python-version files.
+    ".config/uv/.python-version".source = link "personal/dotfiles/uv/python-version";
 
     # mkDefault so a host can point this elsewhere (e.g. the work laptop's
     # .work-gitconfig) with a plain assignment rather than mkForce.

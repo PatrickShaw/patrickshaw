@@ -3,10 +3,17 @@
 # Previously `environment.systemPackages` in linux/apps.nix. Hardware,
 # firmware and mime-database tooling stays system-wide (see that file); this
 # is the part that is just "the apps I use".
-{ lib, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
   isLinux = pkgs.stdenv.hostPlatform.isLinux;
 in {
+  # Link the directory, not the file: cosmic-config writes via temp file and
+  # rename, which would replace a file symlink and detach it from the repo.
+  xdg.configFile."cosmic/com.system76.CosmicSettings.Shortcuts" = lib.mkIf isLinux {
+    source = config.lib.file.mkOutOfStoreSymlink
+      "${config.home.homeDirectory}/personal/dotfiles/cosmic/com.system76.CosmicSettings.Shortcuts";
+  };
+
   # Importing this on macOS would otherwise fail deep inside some package with
   # "is not supported on aarch64-darwin" and no hint as to why it was pulled
   # in. Everything below is behind mkIf so it stays unevaluated on the wrong

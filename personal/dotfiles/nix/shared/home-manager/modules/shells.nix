@@ -29,6 +29,16 @@
     ];
   };
 
+  # `nix-shell` always drops into bash and `nix shell` into $SHELL (bash, see
+  # interactive-fish.nix). Bash won't hop to fish when its parent is fish, so
+  # this wraps those commands from inside the interactive shell instead. The
+  # login shell stays bash, so SSH automation is untouched.
+  programs.nix-your-shell = {
+    enable = true;
+    enableFishIntegration = true;
+    enableZshIntegration = true;
+  };
+
   programs.zsh = {
     enable = true;
     initContent = lib.mkMerge [

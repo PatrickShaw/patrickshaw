@@ -11,7 +11,7 @@ assume conventions that a repo doesn't state.
 - **Frozen dataclasses for configs and specs**: `@dataclass(frozen=True)` for
   anything that describes a thing (an extrusion profile, a bearing, a layout).
   Immutable by default, with a readable repr for free.
-- **Variants are instances, not dictionary keys**: e.g. `X2020 = Profile(...)`,
+- **Make variants instances instead of dictionary keys**: e.g. `X2020 = Profile(...)`,
   `X3030 = Profile(...)` as module-level constants that each carry their own
   data. No `{"2020": ..., "3030": ...}` lookup tables.
 - **Type hints everywhere**: parameters, return types and dataclass fields.

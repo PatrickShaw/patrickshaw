@@ -37,6 +37,45 @@ there.
 
 Type everything that the language lets you type.
 
+## Make failure states visible in the types
+
+Fail fast, and let the type checker do the failing. When something can't be
+computed, say so in the return type so every caller is forced to deal with it.
+
+- Never encode "couldn't work it out" as a sentinel value of the success type:
+  `NaN`, `-1`, `0`, `Infinity`, `""`, an empty list or a made-up default.
+  Sentinels type-check as real answers and leak silently - `NaN < min` and
+  `NaN > max` are both false, so a range check on `NaN` just passes.
+- Use a discriminated union (`{ kind: 'solved', ... } | { kind: 'unreachable',
+  ... }`), `undefined`/`None` or a result type instead, and handle it at the
+  scope that knows what the failure means.
+- Validate at the boundary (user input, parsed files, maths that can go out of
+  domain like `acos` or `sqrt` of a negative) and hand inward a type that can
+  only hold valid values, rather than re-checking everywhere or not at all.
+- Fail fast is an engineering rule. It doesn't mean the UX has to fail loudly. A result with a bad date
+  should still be shown; the code that parses the date should still say it
+  failed. By default "box" the outcome into a success/error type and let the
+  consumer decide - handling it N times is cheap for an agent.
+- Pragmatic exception: a private helper with a single caller that would only
+  ever map the failure to `None` can just return `None`. Readability wins there.
+
+## Working in someone else's codebase
+
+Upstream repos and anything Patrick doesn't maintain.
+
+- When unsure, consistency with the existing code beats these preferences.
+  Before deciding how to handle errors, logging, dates, tests or config, find
+  how comparable code in the repo already does it and follow that.
+- Reuse helpers and dependencies the codebase already has (e.g. an existing
+  markdown-to-text util) before writing your own or adding a library.
+- Don't add a new dependency to fix a judgement call (e.g. freezing time in
+  tests). If there's no precedent, leave a short comment about the pitfall.
+- Facts taken from external docs are fine to rely on. Link the closest heading
+  anchor (`.../page#heading`) in the code so reviewers can check them.
+- Check behaviour empirically with a few inputs, including deliberately
+  contrasting ones (e.g. Australia vs Japan for a region setting), before
+  concluding a feature works or has no effect.
+
 ## Avoid strings for statically named lookups
 
 If the name of the thing you're looking up is known when you write the code,

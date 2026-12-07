@@ -5,7 +5,7 @@ description: Inspect screenshots, photos, diagrams, scans, PDFs and video frames
 
 # Visual inspection
 
-Get enough visual evidence to answer the question. A thumbnail, OCR result or tool output is only evidence, not certainty.
+Get enough visual evidence to answer the question. A thumbnail, OCR result or tool output is only evidence and can be wrong.
 
 ## Choose the smallest useful source
 

@@ -44,6 +44,8 @@ def configure_search(policy_path: Path) -> None:
         ] + [{
             "Name": "Google",
             "URLTemplate": "https://www.google.com/search?q={searchTerms}",
+            # Without this, user.js turning on search suggestions does nothing
+            "SuggestURLTemplate": "https://www.google.com/complete/search?client=firefox&q={searchTerms}",
             "Method": "GET",
         }],
         Remove=[name for name in search.get("Remove", []) if name not in {"Google", "None"}]

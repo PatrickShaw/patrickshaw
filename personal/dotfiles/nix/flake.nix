@@ -142,6 +142,9 @@
           # found" and Hyprland falls over on simpledrm - you get a black screen.
           # 580 is the legacy branch NVIDIA points the 1060 at
           package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+          # Without this VRAM isn't saved across suspend, so resume comes back
+          # to Xid 13s and failed page flips - looks like the machine's dead
+          powerManagement.enable = true;
         };
         environment.sessionVariables = {
           # Won't render hardware cursors

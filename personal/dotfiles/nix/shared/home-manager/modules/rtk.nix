@@ -1,14 +1,13 @@
 { config, pkgs, ... }:
 let
-  # The default build links the BUSL pipeline engine. We only want Apache-2.0
-  # command filters, with no proxy or model-backed compression.
-  rtk = pkgs.rtk.overrideAttrs {
-    cargoBuildNoDefaultFeatures = true;
-    cargoCheckNoDefaultFeatures = true;
-  };
+  # Plain nixpkgs build on purpose, even though since 1.0.0 it links the
+  # BUSL-1.1 compression engine (nixpkgs' meta.license still only says
+  # Apache-2.0). The free-use grant covers us and it's substituted from
+  # cache.nixos.org - an Apache-only override meant compiling it locally on
+  # every bump. `--no-default-features` gets you back to the Apache-2.0 edition.
   claudeHook = pkgs.writeShellApplication {
     name = "rtk-claude-hook";
-    runtimeInputs = [ pkgs.python3 rtk ];
+    runtimeInputs = [ pkgs.python3 pkgs.rtk ];
     text = ''
       exec python3 "${config.home.homeDirectory}/personal/dotfiles/rtk/claude-hook.py"
     '';
@@ -17,7 +16,7 @@ let
     then "Library/Application Support/rtk/config.toml"
     else "${config.xdg.configHome}/rtk/config.toml";
 in {
-  home.packages = [ rtk claudeHook ];
+  home.packages = [ pkgs.rtk claudeHook ];
   home.sessionVariables.RTK_TELEMETRY_DISABLED = "1";
   home.file.${configPath}.source = config.lib.file.mkOutOfStoreSymlink
     "${config.home.homeDirectory}/personal/dotfiles/rtk/config.toml";

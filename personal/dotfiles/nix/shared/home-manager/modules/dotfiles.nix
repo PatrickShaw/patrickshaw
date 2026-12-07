@@ -69,7 +69,9 @@ in {
     ".local/share/icons/default".source = link "personal/dotfiles/.local/share/icons/default"; # For Linux
     ".config/containers".source = link "personal/dotfiles/containers";
     ".config/helix".source = link "personal/dotfiles/helix/";
-    ".config/zed".source = link "personal/dotfiles/zed";
+    # Just the file - Zed writes runtime state (e.g. its prompt library LMDB)
+    # into ~/.config/zed, which shouldn't end up in the repo
+    ".config/zed/settings.json".source = link "personal/dotfiles/zed/settings.json";
     ".config/electron-flags.conf".source = link "personal/dotfiles/.config/electron-flags.conf";
     ".config/code-flags.conf".source = link "personal/dotfiles/.config/code-flags.conf";
     ".config/codium-flags.conf".source = link "personal/dotfiles/.config/codium-flags.conf";
